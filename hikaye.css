@@ -103,16 +103,16 @@ a.satir:hover h3{translate:12px 0;color:var(--kor)}
 .sistem .metinler .blok>.kap>div{max-width:410px}.sistem .blok p:not(.terim){font-size:var(--b6);line-height:1.5}.tamfoto{min-height:min(74svh,720px)}
 @media(max-width:900px){.sistem .blok p:not(.terim){font-size:var(--b7)}.sistem .blok h2{font-size:var(--b4)}.acilis.sol{min-height:82svh}.acilis.sol::after{background:linear-gradient(rgb(8 12 18/.55),rgb(8 12 18/.35) 30%,rgb(8 12 18/.86) 62%,#080c12)}}
 
-/* üç hizmet */
-.hizmet3>div{display:flex;flex-direction:column;border-top:1px solid rgb(255 255 255/.4);padding-top:22px}
-.hizmet3 h3{font-size:var(--b4);letter-spacing:-.03em;line-height:1.12;margin-bottom:12px}
-.hizmet3 dl{margin:22px 0 auto;display:grid;gap:4px}
-.hizmet3 dt{font-size:var(--b8);color:var(--ikinci);margin-top:12px}
-.hizmet3 dd{margin:0}
-.hizmet3>div>p:last-child{margin-top:24px}
-.bolum.hangisi{padding-top:0}
-.bolum.nasil-giris{padding-bottom:0}
-.liste.genis li{font-size:var(--b6);color:var(--murekkep);padding-block:6px}
-#baslangic .adimlar,.il .adimlar{margin-top:0}
-.il .adimlar li{padding:16px 0}
+/* hizmet kartları */
+.gizli-baslik{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.kartlar{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kart{position:relative;isolation:isolate;min-height:min(560px,68vh);border-radius:20px;overflow:hidden;background:var(--panel) center/cover;display:flex;align-items:flex-end;text-decoration:none;color:var(--murekkep)}
+.kart::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(8 12 18/.05) 25%,rgb(8 12 18/.55) 55%,rgb(8 12 18/.94) 92%);transition:background .4s}
+.kart>span{display:grid;gap:12px;padding:clamp(22px,2.4vw,34px)}
+.kart b{font-weight:400;font-size:var(--b4);letter-spacing:-.035em;line-height:1.1}
+.kart b::after{content:"";display:block;width:28px;height:1.5px;margin-top:16px;background:var(--kor);transition:width .4s}
+.kart>span>span{color:#dbe2ec;max-width:34ch}
+.kart:hover b::after,.kart:focus-visible b::after{width:56px}
+.kart:hover::before{background:linear-gradient(rgb(8 12 18/0) 25%,rgb(8 12 18/.5) 55%,rgb(8 12 18/.92) 92%)}
+@media(max-width:900px){.kartlar{grid-template-columns:1fr}.kart{min-height:360px}}
 .acilis.ana{grid-template-rows:auto;align-content:center;padding-block:clamp(110px,14vh,160px) clamp(90px,14vh,150px)}
