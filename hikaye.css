@@ -116,24 +116,8 @@ a.satir:hover h3{translate:12px 0;color:var(--kor)}
 .kart:hover::before{background:linear-gradient(rgb(8 12 18/0) 25%,rgb(8 12 18/.5) 55%,rgb(8 12 18/.92) 92%)}
 @media(max-width:900px){.kartlar{grid-template-columns:1fr}.kart{min-height:360px}}
 .acilis.ana{grid-template-rows:auto;align-content:center;padding-block:clamp(110px,14vh,160px) clamp(90px,14vh,150px)}
-/* kaynak ağı */
-.capraz{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,5vw,80px);align-items:center}
-.ag{position:relative;aspect-ratio:10/8}
-.cizgiler{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.cizgiler line{stroke:#46566f;stroke-width:1.2;vector-effect:non-scaling-stroke;transition:stroke .3s,opacity .3s}
-.ag.secim .cizgiler line{opacity:.35}.ag.secim .cizgiler line.bagli{stroke:var(--kor);opacity:1;stroke-width:1.6}
-.dugum{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:inherit;font-size:var(--b7);color:#c6cedb;background:var(--zemin,#0b1220);border:1px solid #2c3a50;border-radius:999px;padding:9px 18px;cursor:pointer;transition:color .3s,border-color .3s}
-.dugum:hover{color:#fff;border-color:#55657e}
-.dugum.bagli{color:#fff;border-color:#55657e}
-.dugum[aria-pressed=true]{color:#0b1220;background:var(--kor);border-color:var(--kor)}
-.dugum:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.kaynak h3{font-weight:400;font-size:var(--b4);letter-spacing:-.03em;margin-bottom:14px}
-.kaynak>p{color:#dbe2ec}.kaynak .ile{margin-top:26px;color:var(--ikinci);font-size:var(--b8)}
-.kaynak ul{list-style:none;padding:0;margin:10px 0 0}
-.kaynak li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--cizgi)}
-.kaynak li b{font-weight:400;color:#fff}
-.js .capraz .kaynak{display:none}.js .capraz .kaynak.secili{display:block}
-@media(max-width:900px){.capraz{grid-template-columns:1fr}.ag{display:none}.js .capraz .kaynak{display:block}.kaynak+.kaynak{margin-top:48px}.kaynak li{grid-template-columns:1fr;gap:2px}}
+/* kaynaklar */
+.kaynak-liste dd{color:#dbe2ec}.kaynak-liste dd span{display:block;margin-top:8px;color:#9aa6b8}
 /* sektörler */
 .sektorler{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(24px,3vw,48px)}
 .sektorler>div{border-top:1px solid var(--cizgi);padding:22px 0 34px}
