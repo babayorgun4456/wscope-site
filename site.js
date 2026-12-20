@@ -1,5 +1,8 @@
 (()=>{
-const D=document,u=D.querySelector('.ust'),ac=D.querySelector('.menu-ac'),az=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const D=document,u=D.querySelector('.ust'),ac=D.querySelector('.menu-ac'),azIster=matchMedia('(prefers-reduced-motion:reduce)').matches,ist=()=>{try{return localStorage.getItem('hareket')}catch{return null}},az=azIster&&ist()==='0';
+// Hareket herkeste oynar. Sistemi az hareket isteyen kişi sahnedeki düğmeyle durdurabilir, seçimi saklanır
+D.documentElement.classList.toggle('dur',az);
+{const s=azIster&&D.querySelector('.sistem .tuval');if(s){const b=D.createElement('button');b.type='button';b.className='hareket';b.textContent=az?'Hareketi oynat':'Hareketi durdur';b.onclick=()=>{try{localStorage.setItem('hareket',az?'1':'0')}catch{}location.reload()};s.append(b)}}
 D.documentElement.classList.add('js');
 // Tekerlek yumuşatma yalnız fareli masaüstünde yüklenir
 if(!az&&matchMedia('(hover:hover) and (pointer:fine)').matches){const k=D.createElement('script');k.src=D.currentScript.src.replace('site.js','kaydir.js');D.head.append(k)}
