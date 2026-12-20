@@ -1,7 +1,7 @@
-:root{--b1:clamp(40px,5.1vw,74px);--b2:clamp(32px,3.6vw,52px);--b3:clamp(30px,3.1vw,44px);--b4:clamp(25px,2.2vw,32px);--b5:clamp(21px,1.6vw,24px);--b6:clamp(18px,1.4vw,20px);--b7:17px;--b8:15px;--zemin:#080c12;--panel:#0e131d;--panel2:#141b28;--murekkep:#f7f9fc;--ikinci:#b6bfce;--cizgi:rgb(255 255 255/.09);--kor:#f3a561;--vurgu:var(--kor);--eky:#f7f9fc;--eks:#b4bfd0;--ekc:rgb(255 255 255/.12);--ek:#0a101b;--ek2:rgb(255 255 255/.08);--ekv:#f7b67a;--yaricap:16px;--kenar:clamp(20px,5vw,64px);--ara:clamp(72px,7.6vw,112px)}
+:root{--b1:clamp(40px,5.1vw,74px);--b2:clamp(32px,3.6vw,52px);--b3:clamp(30px,3.1vw,44px);--b4:clamp(25px,2.2vw,32px);--b5:clamp(21px,1.6vw,24px);--b6:clamp(18px,1.4vw,20px);--b7:clamp(17px,calc(11px + .42vw),19px);--b8:clamp(15px,calc(10px + .35vw),16px);--zemin:#080c12;--panel:#0e131d;--panel2:#141b28;--murekkep:#f7f9fc;--ikinci:#c6cedb;--cizgi:rgb(255 255 255/.09);--kor:#f3a561;--vurgu:var(--kor);--eky:#f7f9fc;--eks:#b4bfd0;--ekc:rgb(255 255 255/.12);--ek:#0a101b;--ek2:rgb(255 255 255/.08);--ekv:#f7b67a;--yaricap:16px;--kenar:clamp(20px,5vw,64px);--ara:clamp(72px,7.6vw,112px)}
 *{box-sizing:border-box}
 html{background:var(--zemin);color-scheme:dark;scroll-padding-top:96px}
-body{margin:0;color:var(--murekkep);font:400 var(--b7)/1.55 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;color:var(--murekkep);font:400 var(--b7)/1.6 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img,svg{display:block;max-width:100%}
 h1,h2,h3,h4,p,ul,ol,figure,dl,dd{margin:0;padding:0}
 ul,ol{list-style:none}
@@ -98,6 +98,8 @@ a:hover{text-decoration-color:var(--kor)}
 .alanlar .ic span+span{margin-top:10px;color:#f7f9fc}
 .alanlar [aria-expanded=true] .ad{opacity:0}
 .alanlar [aria-expanded=true] .ic{opacity:1;visibility:visible;transition:opacity .4s .3s}
+@media(min-width:901px){.alanlar .ad{writing-mode:vertical-rl;rotate:180deg;left:50%;right:auto;translate:-50% 0;bottom:24px;width:max-content;white-space:nowrap;font-size:var(--b6)}
+.alanlar button:not([aria-expanded=true]):hover::after{background:linear-gradient(rgb(8 12 18/0) 20%,rgb(8 12 18/.85) 88%)}}
 .yanyana{display:grid;grid-template-columns:5fr 7fr;gap:32px clamp(36px,6vw,96px);align-items:start}
 .yanyana>*>*+*{margin-top:18px}
 .yanyana p{color:var(--ikinci)}
