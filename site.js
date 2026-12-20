@@ -13,6 +13,11 @@ D.querySelectorAll('[role=tablist]').forEach(l=>{const b=[...l.querySelectorAll(
  b.forEach((x,i)=>{x.addEventListener('click',()=>sec(x));x.addEventListener('keydown',e=>{const y={ArrowRight:1,ArrowLeft:-1}[e.key];if(y){e.preventDefault();const n=b[(i+y+b.length)%b.length];sec(n);n.focus()}})})});
 // Alan şeritleri
 D.querySelectorAll('.alanlar').forEach(a=>{const b=[...a.children],sec=x=>b.forEach(y=>y.setAttribute('aria-expanded',y===x));b.forEach(x=>{x.addEventListener('click',()=>sec(x));x.addEventListener('focus',()=>{if(x.matches(':focus-visible'))sec(x)})})});
+// Kaynak ağı: seçilen kaynağın bağları turuncu yanar
+D.querySelectorAll('.capraz').forEach(c=>{const ag=c.querySelector('.ag'),d=[...ag.querySelectorAll('.dugum')],l=[...ag.querySelectorAll('line')];
+ const sec=k=>{ag.classList.add('secim');const y=new Set();l.forEach(x=>{const v=x.dataset.a===k||x.dataset.b===k;x.classList.toggle('bagli',v);if(v){y.add(x.dataset.a);y.add(x.dataset.b)}});
+  d.forEach(x=>{x.setAttribute('aria-pressed',x.dataset.k===k);x.classList.toggle('bagli',y.has(x.dataset.k)&&x.dataset.k!==k)});c.querySelectorAll('.kaynak').forEach(x=>x.classList.toggle('secili',x.id==='ck-'+k))};
+ d.forEach(x=>{x.addEventListener('click',()=>sec(x.dataset.k));x.addEventListener('mouseenter',()=>sec(x.dataset.k));x.addEventListener('focus',()=>sec(x.dataset.k))});sec(d[0].dataset.k)});
 const ilk=D.querySelector('.acilis');
 const ciz=()=>{u.classList.toggle('indi',scrollY>40);if(az)return;if(ilk)ilk.style.setProperty('--k',Math.min(1,scrollY/innerHeight));};
 let b=0;addEventListener('scroll',()=>{if(!b){b=1;requestAnimationFrame(()=>{b=0;ciz()})}},{passive:true});addEventListener('resize',ciz);ciz();
