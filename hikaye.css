@@ -102,3 +102,17 @@ a.satir:hover h3{translate:12px 0;color:var(--kor)}
 /* sahne metni */
 .sistem .metinler .blok>.kap>div{max-width:410px}.sistem .blok p:not(.terim){font-size:var(--b6);line-height:1.5}.tamfoto{min-height:min(74svh,720px)}
 @media(max-width:900px){.sistem .blok p:not(.terim){font-size:var(--b7)}.sistem .blok h2{font-size:var(--b4)}.acilis.sol{min-height:82svh}.acilis.sol::after{background:linear-gradient(rgb(8 12 18/.55),rgb(8 12 18/.35) 30%,rgb(8 12 18/.86) 62%,#080c12)}}
+
+/* üç hizmet */
+.hizmet3>div{display:flex;flex-direction:column;border-top:1px solid rgb(255 255 255/.4);padding-top:22px}
+.hizmet3 h3{font-size:var(--b4);letter-spacing:-.03em;line-height:1.12;margin-bottom:12px}
+.hizmet3 dl{margin:22px 0 auto;display:grid;gap:4px}
+.hizmet3 dt{font-size:var(--b8);color:var(--ikinci);margin-top:12px}
+.hizmet3 dd{margin:0}
+.hizmet3>div>p:last-child{margin-top:24px}
+.bolum.hangisi{padding-top:0}
+.bolum.nasil-giris{padding-bottom:0}
+.liste.genis li{font-size:var(--b6);color:var(--murekkep);padding-block:6px}
+#baslangic .adimlar,.il .adimlar{margin-top:0}
+.il .adimlar li{padding:16px 0}
+.acilis.ana{grid-template-rows:auto;align-content:center;padding-block:clamp(110px,14vh,160px) clamp(90px,14vh,150px)}
