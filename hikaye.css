@@ -1,5 +1,5 @@
 .marka{display:inline-flex;align-items:center;gap:11px;font-weight:600;font-stretch:112%}
-.marka svg{width:29px;height:26px;fill:currentColor}
+.marka svg{width:30px;height:30px;fill:currentColor}
 .adimlar{gap:0}
 .adimlar li{background:none;box-shadow:none;border-radius:0;border-top:1px solid var(--cizgi);padding:24px 0}
 details{background:none;box-shadow:none;border-radius:0;margin:0!important;border-top:1px solid var(--cizgi)}
