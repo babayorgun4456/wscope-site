@@ -125,3 +125,10 @@ a.satir:hover h3{translate:12px 0;color:var(--kor)}
 .sektorler p{color:#c6cedb;max-width:36ch}
 .sektor-bag{margin-top:8px}
 @media(max-width:900px){.sektorler{grid-template-columns:1fr}}
+/* SAYE sektörleri */
+.sektor-liste dd{color:#dbe2ec}
+.sektor-liste dd>span{display:block;margin-top:14px;color:#9aa6b8;font-size:var(--b8)}
+.sorular{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:4px}
+.sorular li{color:#c6cedb}
+/* telefonda ana düğme tam genişlik */
+@media(max-width:600px){.dugmeler{flex-direction:column;align-items:stretch;gap:18px}.dugmeler .dugme{width:100%}.dugmeler a:not(.dugme){align-self:center}}
