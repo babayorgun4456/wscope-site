@@ -13,6 +13,13 @@ D.querySelectorAll('[role=tablist]').forEach(l=>{const b=[...l.querySelectorAll(
  b.forEach((x,i)=>{x.addEventListener('click',()=>sec(x));x.addEventListener('keydown',e=>{const y={ArrowRight:1,ArrowLeft:-1}[e.key];if(y){e.preventDefault();const n=b[(i+y+b.length)%b.length];sec(n);n.focus()}})})});
 // Alan şeritleri
 D.querySelectorAll('.alanlar').forEach(a=>{const b=[...a.children],sec=x=>b.forEach(y=>y.setAttribute('aria-expanded',y===x));b.forEach(x=>{x.addEventListener('click',()=>sec(x));x.addEventListener('focus',()=>{if(x.matches(':focus-visible'))sec(x)})})});
+// Sahne betikleri: ortak motor bir kez iner, sayfanın sahneleri ardından gelir. data-yakin varsa yaklaşınca yüklenir
+{const h=D.querySelector('.sistem[data-sahne]');if(h){
+ // Yazılar sahneyle aynı yerde durur, kaydırma adımı seçer. Motor gelene kadar (hiç gelmezse de) adımı burası değiştirir
+ const tv=h.querySelector('.tuval'),me=h.querySelector('.metinler'),bo=D.createElement('div'),bl=[...h.querySelectorAll('.blok')],n=bl.length-.6;bo.className='bosluk';bo.style.setProperty('--n',n);me.before(bo);tv.append(me);h.classList.add('adimli');
+ const sec=()=>{const i=Math.max(0,Math.min(bl.length-1,Math.floor(.3-h.getBoundingClientRect().top/(bo.offsetHeight/n))));bl.forEach((x,j)=>x.classList.toggle('acik',i===j))};addEventListener('scroll',sec,{passive:true});sec();h.birak=()=>removeEventListener('scroll',sec);
+ const kok=D.currentScript.src.replace('site.js',''),al=()=>['motor3b.js',h.dataset.sahne+'3b.js'].forEach(a=>{const k=D.createElement('script');k.src=kok+a;k.async=false;D.body.append(k)}),bas=()=>requestAnimationFrame(()=>setTimeout(al,0));
+ if(!('yakin' in h.dataset))D.readyState==='complete'?bas():addEventListener('DOMContentLoaded',bas,{once:true});else{const o=new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting){o.disconnect();al()}},{rootMargin:'120% 0px'});o.observe(h)}}}
 const ilk=D.querySelector('.acilis');
 const ciz=()=>{u.classList.toggle('indi',scrollY>40);if(az)return;if(ilk)ilk.style.setProperty('--k',Math.min(1,scrollY/innerHeight));};
 let b=0;addEventListener('scroll',()=>{if(!b){b=1;requestAnimationFrame(()=>{b=0;ciz()})}},{passive:true});addEventListener('resize',ciz);ciz();
